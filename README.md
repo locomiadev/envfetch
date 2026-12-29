@@ -25,11 +25,15 @@
 <p>thanks <a href="https://github.com/fastfetch-cli/fastfetch">fastfetch</a> for distro logos</p>
 <p>also thanks to <a href="https://gitlab.com/jschx/ufetch">ufetch</a>, helped me alot when i was making support for iOS</p>
 <h2>environments</h2>
-<img src="http://noges.qaenn.xyz/images/24734.webp">
 
-<img src="http://noges.qaenn.xyz/images/24735.webp">
+<img width="1458" height="911" alt="image" src="https://github.com/user-attachments/assets/6e40797c-022a-4c41-8019-e3c139cb6f00" />
 
-<img src="http://noges.qaenn.xyz/images/24736.webp">
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/053702eb-d464-4252-ae3b-d957ef023168" />
 
-<img src="http://noges.qaenn.xyz/images/24737.webp">
+<img width="2560" height="1600" alt="image" src="https://github.com/user-attachments/assets/c7bd5565-dbe0-4c56-88c5-fcf1bb703ea6" />
 
+<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/76951070-0c6c-4936-956e-7c2aac15af82" />
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/907e87e9-f51b-41e2-87a7-ed3ef0583386" />
+
+<img width="1285" height="736" alt="image" src="https://github.com/user-attachments/assets/e801ecc4-70d7-443a-98af-6f102eb08ecc" />
