@@ -432,7 +432,8 @@ fi
 
 if [ -n "$ascii_art" ]; then
   art_lines="$ascii_art"
-  info_lines="$USER@$HOST
+  info_lines="
+$USER@$HOST
 os:       $OS
 pkg:      $PKG_MANAGER
 ram:      $((USED / 1024)) / $((TOTAL / 1024)) MiB
@@ -444,21 +445,19 @@ envfetch: $ENVFETCH_VER
 "
 
   i=1
-  while [ "$i" -le 9 ]; do
+  while [ "$i" -le 10 ]; do
     art_line=$(echo "$art_lines" | sed -n "${i}p")
     info_line=$(echo "$info_lines" | sed -n "${i}p")
 
-  case "$i" in
-    1)
-      printf "${art_color}%-15s\t${RESET}%s\n" "$art_line" "$info_line"
-      ;;
-    *)
-      label=${info_line%%:*}
-      value=${info_line#*:}
-      printf "${art_color}%-15s\t${RESET}${art_color}%s:${RESET}%s\n" \
-        "$art_line" "$label" "$value"
-      ;;
-  esac
+  if [ "$i" -eq 1 ]; then
+    printf "${art_color}%-15s\t${RESET}\n" "$art_line"
+  elif [ "$i" -eq 2 ]; then
+    printf "${art_color}%-15s\t${RESET}%s\n" "$art_line" "$info_line"
+  else
+    label=${info_line%%:*}
+    value=${info_line#*:}
+    printf "${art_color}%-15s\t${RESET}${art_color}%s:${RESET}%s\n" "$art_line" "$label" "$value"
+  fi
 
   i=$((i + 1))
 done
