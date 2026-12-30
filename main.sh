@@ -218,8 +218,8 @@ if [ "$OS" = "iPhono" ]; then # Apple iPhone supporting. Tesled on non-jailbroke
   )
   SHELL=$(basename "$SHELL")
 elif [ "$OS" = "PureDarwin" ]; then
-  USER="$HOST"
-  HOST="$HOST"
+  USER=$(basename "$USER")
+  HOST=$(basename "$HOST")
   TOTAL="" # ram wip
   AVAILABLE=""
   USED=""
