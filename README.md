@@ -1,6 +1,7 @@
 <p style="text-align:center;display:flex;justify-content:center;"><img src="https://i.postimg.cc/87rF9npX/envfetch-1.png"></p>
 <h1 align="center">envfetch</h1>
 <p align="center">Fully written in POSIX sh, an active alternative to pfetch/ufetch</p>
+<img width="88" height="31" src="https://upload.wikimedia.org/wikipedia/commons/e/e8/Powered_By_FreeBSD_88x31_banner.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original">
 <h2>supported os</h2>
 <h3>Full support</h4>
 <i>If you don't see your Linux distro here, you can freely add issue! (pull requests are also welcome)</i>
