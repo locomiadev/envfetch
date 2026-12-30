@@ -121,6 +121,7 @@ if [ -f /etc/release ]; then
   esac
 fi
 UNAME_S=$(uname -s)
+UNAME_M=$(uname -m)
 
 case "$UNAME_S" in
   M*_NT-10.*) OS="Windows 10" ;;
@@ -137,6 +138,15 @@ esac
 if [ -f /etc/redstar-release ]; then
   OS="Red Star OS"
 fi
+if [ "$UNAME_S" = "Darwin" ]; then
+  LINUXENKO=$(awk -F'[<>]' '/ProductName/{getline; print $3}' /System/Library/CoreServices/SystemVersion.plist)
+  case "$LINUXENKO" in
+    "iPhone OS") OS="iPhono" ;;
+    "PureDarwin") OS="PureDarwin" ;;
+    *) OS="Darwin" ;;
+  esac
+fi
+
 for arg in "$@"; do
   case "$arg" in
     --distro=*) CUSTOM_DISTRO=$(echo "$arg" | cut -d= -f2) ;;
@@ -146,60 +156,59 @@ done
 [ -n "${CUSTOM_DISTRO:-}" ] && OS="$CUSTOM_DISTRO"
 [ -n "${CUSTOMOS:-}" ] && OS="$CUSTOMOS"
 
-if [ "$UNAME_S" = "Darwin" ]; then # Apple iPhone supporting. Tesled on non-jailbroken iPhone 12 Pro (iOS 18.5) in a-Shell
-                                      # PureDarwin supporting ALSO 
+if [ "$OS" = "iPhono" ]; then # Apple iPhone supporting. Tesled on non-jailbroken iPhone 12 Pro (iOS 18.5) in a-Shell. 
   USER=$(id -un)
   HOST=$(uname -n)
-  TOTAL="0" # oops darwin is not FHS
-  AVAILABLE="0" # oops darwin is not FHS
-  USED="0" # oops darwin is not FHS
-  CPU=$(if [ "$(uname -m)" = "iPhone13,3" ]; then # my iphone 12 pro
+  TOTAL="0" # iPhono never RAMo no env :(
+  AVAILABLE="0"
+  USED="0"
+  CPU=$(if [ "$UNAME_M" = "iPhone13,3" ]; then # my iphone 12 pro
     echo "Apple A14 Bionic"
-  elif [ "$(uname -m)" = "iPhone13,4" ]; then # iphone 12 pro max
+  elif [ "$UNAME_M" = "iPhone13,4" ]; then # iphone 12 pro max
     echo "Apple A14 Bionic"
-  elif [ "$(uname -m)" = "iPhone14,2" ]; then # iphone 13 pro
+  elif [ "$UNAME_M" = "iPhone14,2" ]; then # iphone 13 pro
     echo "Apple A15 Bionic"
-  elif [ "$(uname -m)" = "iPhone14,3" ]; then # iphone 13 pro max
+  elif [ "$UNAME_M" = "iPhone14,3" ]; then # iphone 13 pro max
     echo "Apple A15 Bionic"
-  elif [ "$(uname -m)" = "iPhone14,4" ]; then # iphone 13 mini
+  elif [ "$UNAME_M" = "iPhone14,4" ]; then # iphone 13 mini
     echo "Apple A15 Bionic"
-  elif [ "$(uname -m)" = "iPhone14,5" ]; then # iphone 13
+  elif [ "$UNAME_M" = "iPhone14,5" ]; then # iphone 13
     echo "Apple A15 Bionic"
-  elif [ "$(uname -m)" = "iPhone14,6" ]; then # iphone se 2022
+  elif [ "$UNAME_M" = "iPhone14,6" ]; then # iphone se 2022
     echo "Apple A15 Bionic"
-  elif [ "$(uname -m)" = "iPhone14,7" ]; then # iphone 14
+  elif [ "$UNAME_M" = "iPhone14,7" ]; then # iphone 14
     echo "Apple A15 Bionic"
-  elif [ "$(uname -m)" = "iPhone14,8" ]; then # iphone 14 plus
+  elif [ "$UNAME_M" = "iPhone14,8" ]; then # iphone 14 plus
     echo "Apple A15 Bionic"
-  elif [ "$(uname -m)" = "iPhone15,2" ]; then # iphone 14 pro
+  elif [ "$UNAME_M" = "iPhone15,2" ]; then # iphone 14 pro
     echo "Apple A16 Bionic"
-  elif [ "$(uname -m)" = "iPhone15,3" ]; then # iphone 14 pro max
+  elif [ "$UNAME_M" = "iPhone15,3" ]; then # iphone 14 pro max
     echo "Apple A16 Bionic"
-  elif [ "$(uname -m)" = "iPhone15,4" ]; then # iphone 15
+  elif [ "$UNAME_M" = "iPhone15,4" ]; then # iphone 15
     echo "Apple A16 Bionic"
-  elif [ "$(uname -m)" = "iPhone15,5" ]; then # iphone 15 plus
+  elif [ "$UNAME_M" = "iPhone15,5" ]; then # iphone 15 plus
     echo "Apple A16 Bionic"
-  elif [ "$(uname -m)" = "iPhone16,1" ]; then # iphone 15 pro
+  elif [ "$UNAME_M" = "iPhone16,1" ]; then # iphone 15 pro
     echo "Apple A17 Pro"
-  elif [ "$(uname -m)" = "iPhone16,2" ]; then # iphone 15 pro max
+  elif [ "$UNAME_M" = "iPhone16,2" ]; then # iphone 15 pro max
     echo "Apple A17 Pro"
-  elif [ "$(uname -m)" = "iPhone17,1" ]; then # iphone 16 pro
+  elif [ "$UNAME_M" = "iPhone17,1" ]; then # iphone 16 pro
     echo "Apple A18"
-  elif [ "$(uname -m)" = "iPhone17,2" ]; then # iphone 16 pro max
+  elif [ "$UNAME_M" = "iPhone17,2" ]; then # iphone 16 pro max
     echo "Apple A18"
-  elif [ "$(uname -m)" = "iPhone17,3" ]; then # iphone 16
+  elif [ "$UNAME_M" = "iPhone17,3" ]; then # iphone 16
     echo "Apple A18"
-  elif [ "$(uname -m)" = "iPhone17,4" ]; then # iphone 16 plus
+  elif [ "$UNAME_M" = "iPhone17,4" ]; then # iphone 16 plus
     echo "Apple A18"
-  elif [ "$(uname -m)" = "iPhone17,5" ]; then # iphone 16e
+  elif [ "$UNAME_M" = "iPhone17,5" ]; then # iphone 16e
     echo "Apple A18"
-  elif [ "$(uname -m)" = "iPhone18,1" ]; then # iphone 17 pro
+  elif [ "$UNAME_M" = "iPhone18,1" ]; then # iphone 17 pro
     echo "Apple A19"
-  elif [ "$(uname -m)" = "iPhone18,2" ]; then # iphone 17 pro max
+  elif [ "$UNAME_M" = "iPhone18,2" ]; then # iphone 17 pro max
     echo "Apple A19"
-  elif [ "$(uname -m)" = "iPhone18,3" ]; then # iphone 17
+  elif [ "$UNAME_M" = "iPhone18,3" ]; then # iphone 17
     echo "Apple A19"
-  elif [ "$(uname -m)" = "iPhone18,4" ]; then # iphone air
+  elif [ "$UNAME_M" = "iPhone18,4" ]; then # iphone air
     echo "Apple A19"
   elif [ -n "$CUSTOMCPU" ]; then # custom cpu
     echo "$CUSTOMCPU"
@@ -208,7 +217,15 @@ if [ "$UNAME_S" = "Darwin" ]; then # Apple iPhone supporting. Tesled on non-jail
   fi
   )
   SHELL=$(basename "$SHELL")
-elif [ "$(uname -s)" = "Haiku" ]; then
+elif [ "$OS" = "PureDarwin" ]; then
+  USER="$HOST"
+  HOST="$HOST"
+  TOTAL="" # ram wip
+  AVAILABLE=""
+  USED=""
+  CPU=$(sysctl -n machdep.cpu.brand_string)
+  SHELL=$(basename "$SHELL")
+elif [ "$UNAME_S" = "Haiku" ]; then
   USER="${CUSTOMUSER:-$(id -un)}"
   HOST="${CUSTOMHOST:-$(uname -n)}"
   TOTAL="${CUSTOMMEM_TOTAL:-0}"
@@ -283,7 +300,7 @@ detect_pkg_manager() {
   elif command -v pkg >/dev/null 2>&1; then
     if [ "$OS" = "FreeBSD" ] || [ "$OS" = "DragonFlyBSD" ]; then
       echo "pkg [$(pkg query -a '%n' | wc -l | tr -d ' ')]"
-    elif [ "$(uname -s)" = "Darwin" ]; then
+    elif [ "$UNAME_S" = "Darwin" ]; then
       echo "pkg [$(pkg list | wc -l | tr -d ' ')]"
     else
       echo "pkg"
