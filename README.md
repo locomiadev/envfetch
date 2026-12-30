@@ -2,6 +2,25 @@
 <h1 align="center">envfetch</h1>
 <p align="center">Fully written in POSIX sh, an active alternative to pfetch/ufetch</p>
 <img width="88" height="31" src="https://upload.wikimedia.org/wikipedia/commons/e/e8/Powered_By_FreeBSD_88x31_banner.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original">
+<img width="88" height="31" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Powered_by_Debian.svg/120px-Powered_by_Debian.svg.png?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail">
+<img width="88" height="31" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Webpage_icon-powered_by_linux.svg/120px-Webpage_icon-powered_by_linux.svg.png?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail">
+<img width="88" height="31" src="https://media.githubusercontent.com/media/ktwrd/88x31/main/img/artix.png">
+<img width="88" height="31" src="https://media.githubusercontent.com/media/ktwrd/88x31/main/img/darwin.gif">
+<img width="88" height="31" src="https://media.githubusercontent.com/media/ktwrd/88x31/main/img/netbsd.gif">
+<img width="88" height="31" src="https://media.githubusercontent.com/media/ktwrd/88x31/main/img/redhat.gif">
+<img width="88" height="31" src="https://pilosophos.com/88x31-viewer/buttons/cyber.dabamos.de/archlinux.gif">
+<img width="88" height="31" src="https://pilosophos.com/88x31-viewer/buttons/cyber.dabamos.de/linux_powered.gif">
+<img width="88" height="31" src="https://pilosophos.com/88x31-viewer/buttons/cyber.dabamos.de/linux_mint.gif">
+<img width="88" height="31" src="https://pilosophos.com/88x31-viewer/buttons/cyber.dabamos.de/ubuntu-88x31.gif">
+<img width="88" height="31" src="https://www.openbsd.org/images/powered.gif">
+<img width="88" height="31" src="https://www.netbsd.org/images/powered-by-NetBSD.png">
+<img width="88" height="31" src="https://www.dragonflybsd.org/images/badges/dfly_powered1.png">
+<img width="88" height="31" src="https://9p.io/plan9/img/power36.gif">
+<img width="88" height="31" src="https://cyber.dabamos.de/88x31/haiku-now.gif">
+<img width="88" height="31" alt="image" src="https://github.com/user-attachments/assets/5d9725ba-76bc-416b-a840-ae80df802e25" />
+
+
+
 <h2>supported os</h2>
 <h3>Full support</h4>
 <i>If you don't see your Linux distro here, you can freely add issue! (pull requests are also welcome)</i>
