@@ -1,4 +1,13 @@
 #!/bin/sh
+
+#                                  :         :
+#  .---.  :,--. :   :  .--  .---.  :-  .---. :,--.
+# :-----` :   :  : :  :    :-----` :  :      :   :
+#  `-...- :   :   :   :.-- `-...-  `.  `-..- :   :
+#                     :
+#                     :
+# posix shell environment fetcher made and maintained by @locomiadev
+
 CONFDIR="." # You can change this
 ASCII_DIR="ascii/" # And this
 # Please dont change anything below unless you know what are you doing
@@ -423,8 +432,7 @@ fi
 
 if [ -n "$ascii_art" ]; then
   art_lines="$ascii_art"
-  info_lines="
-$USER@$HOST
+  info_lines="$USER@$HOST
 os:       $OS
 pkg:      $PKG_MANAGER
 ram:      $((USED / 1024)) / $((TOTAL / 1024)) MiB
@@ -436,11 +444,22 @@ envfetch: $ENVFETCH_VER
 "
 
   i=1
-  while [ $i -le 10 ]; do
+  while [ "$i" -le 9 ]; do
     art_line=$(echo "$art_lines" | sed -n "${i}p")
     info_line=$(echo "$info_lines" | sed -n "${i}p")
-    printf "${art_color}%-15s\t${RESET}%s${RESET}\n" "$art_line" "$info_line"   
-    i=$((i + 1))
-  done
-fi
 
+  case "$i" in
+    1)
+      printf "${art_color}%-15s\t${RESET}%s\n" "$art_line" "$info_line"
+      ;;
+    *)
+      label=${info_line%%:*}
+      value=${info_line#*:}
+      printf "${art_color}%-15s\t${RESET}${art_color}%s:${RESET}%s\n" \
+        "$art_line" "$label" "$value"
+      ;;
+  esac
+
+  i=$((i + 1))
+done
+fi
