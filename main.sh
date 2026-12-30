@@ -6,7 +6,7 @@ if [ -f $CONFDIR/config.sh ]; then
   . $CONFDIR/config.sh
 fi
 if [ ! -n "$CUSTOMENVFETCHVER" ]; then
-  ENVFETCH_VER="3.4.7-r1"
+  ENVFETCH_VER="3.5"
 else
   ENVFETCH_VER="$CUSTOMENVFETCHVER"
 fi
@@ -146,7 +146,7 @@ done
 [ -n "${CUSTOM_DISTRO:-}" ] && OS="$CUSTOM_DISTRO"
 [ -n "${CUSTOMOS:-}" ] && OS="$CUSTOMOS"
 
-if [ "$(uname -s)" = "Darwin" ]; then # Apple iPhone supporting. Tesled on non-jailbroken iPhone 12 Pro (iOS 18.5) in a-Shell
+if [ "$UNAME_S" = "Darwin" ]; then # Apple iPhone supporting. Tesled on non-jailbroken iPhone 12 Pro (iOS 18.5) in a-Shell
                                       # PureDarwin supporting ALSO 
   USER=$(id -un)
   HOST=$(uname -n)
@@ -208,7 +208,6 @@ if [ "$(uname -s)" = "Darwin" ]; then # Apple iPhone supporting. Tesled on non-j
   fi
   )
   SHELL=$(basename "$SHELL")
-  AGE="$(date -j -f "%b %d %Y" "Jan 1 2024" +%s)"
 elif [ "$(uname -s)" = "Haiku" ]; then
   USER="${CUSTOMUSER:-$(id -un)}"
   HOST="${CUSTOMHOST:-$(uname -n)}"
@@ -412,7 +411,6 @@ init:     $ENVINIT
 shell:    $SHELL
 de/wm: 	  $DE
 envfetch: $ENVFETCH_VER
-
 "
 
   i=1
