@@ -306,7 +306,7 @@ detect_pkg_manager() {
       echo "pkg"
     fi
   elif command -v nix >/dev/null 2>&1; then
-    echo "nix"
+    echo "nix [$(nix-env -q | wc -l | tr -d ' ')]"
   elif command -v scoop >/dev/null 2>&1; then
     echo "scoop"
   elif command -v pkgman >/dev/null 2>&1; then
@@ -376,6 +376,7 @@ case "$OS" in
   MX*)			art_color="$BOLD_WHITE";	art_name="mx" ;;
   Gentoo*)		art_color="$BOLD_GENTOO";	art_name="gentoo" ;;
   DragonFlyBSD)		art_color="$BOLD_GREEN";	art_name="dfbsd" ;;
+  PureDarwin)    art_color="$BOLD_RED";	art_name="puredarwin" ;;
   *)  art_color="";  art_name="crux" ;;
 esac
 environmentingonment() {
