@@ -262,6 +262,8 @@ detect_init() {
 		echo "OpenRC v$(rc-service --version | head -n 1 | awk '{print $3}')"
 	elif [ -f /etc/rc ]; then
 		echo "BSD rc"
+  elif [ "$UNAME_S" = "Darwin" ]; then
+    echo "launchd"
 	else
 		echo "$(ps -p 1 -o comm=)"
 	fi
