@@ -220,9 +220,9 @@ if [ "$OS" = "iPhono" ]; then # Apple iPhone supporting. Tesled on non-jailbroke
 elif [ "$OS" = "PureDarwin" ]; then
   USER="${CUSTOMUSER:-$(id -un)}"
   HOST="${CUSTOMHOST:-$(uname -n)}"
-  TOTAL="" # ram wip
-  AVAILABLE=""
-  USED=""
+  TOTAL="${CUSTOMMEM_TOTAL:-$(sysctl -n hw.memsize | awk '{printf "%.0f", $1/1024}')}"
+  AVAILABLE="${CUSTOMMEM_AVAIL:-$(vm_stat | awk '/Pages free:/ {gsub(/\./,"",$3); print $3*4096/1024}')}"
+  USED="${CUSTOMMEM_USED:-$((TOTAL - AVAILABLE))}"
   CPU="${CUSTOMCPU:-$(sysctl -n machdep.cpu.brand_string)}"
   SHELL="${CUSTOMSHELL:-$(basename "$SHELL")}"
 elif [ "$UNAME_S" = "Haiku" ]; then
@@ -271,6 +271,7 @@ else
   CPU="${CUSTOMCPU:-$(grep -m 1 'model name' /proc/cpuinfo | cut -d ':' -f2 | sed 's/^ //')}"
   SHELL="${CUSTOMSHELL:-$(basename "$SHELL")}"
 fi
+
 detect_init() {
 	if command -v systemctl >/dev/null 2>&1; then
 		echo "systemd v$(systemctl --version | head -n 1 | awk '{print $2}')"
@@ -284,6 +285,7 @@ detect_init() {
 		echo "$(ps -p 1 -o comm=)"
 	fi
 }
+
 detect_pkg_manager() {
   if command -v pacman >/dev/null 2>&1; then
     echo "pacman [$(pacman -Qq | wc -l)]"
