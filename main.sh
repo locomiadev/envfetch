@@ -412,6 +412,7 @@ init:     $ENVINIT
 shell:    $SHELL
 de/wm: 	  $DE
 envfetch: $ENVFETCH_VER
+
 "
 
   i=1
