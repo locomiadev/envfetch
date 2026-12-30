@@ -1,6 +1,8 @@
 <p style="text-align:center;display:flex;justify-content:center;"><img src="https://i.postimg.cc/87rF9npX/envfetch-1.png"></p>
 <h1 align="center">envfetch</h1>
 <p align="center">Fully written in POSIX sh, an active alternative to pfetch/ufetch</p>
+
+<div style="display: flex; flex-direction: row">
 <img width="88" height="31" src="https://upload.wikimedia.org/wikipedia/commons/e/e8/Powered_By_FreeBSD_88x31_banner.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original">
 <img width="88" height="31" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Powered_by_Debian.svg/120px-Powered_by_Debian.svg.png?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail">
 <img width="88" height="31" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Webpage_icon-powered_by_linux.svg/120px-Webpage_icon-powered_by_linux.svg.png?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail">
@@ -18,7 +20,7 @@
 <img width="88" height="31" src="https://9p.io/plan9/img/power36.gif">
 <img width="88" height="31" src="https://cyber.dabamos.de/88x31/haiku-now.gif">
 <img width="88" height="31" alt="image" src="https://github.com/user-attachments/assets/5d9725ba-76bc-416b-a840-ae80df802e25" />
-
+</div>
 
 
 <h2>supported os</h2>
