@@ -51,7 +51,7 @@ if [ "$SHELL" = "/system/bin/sh" ]; then
 	# https://qnu.locomia.xyz
 
 	mai () {
-		for maingonment in $@; do
+		for maingonment in "$@"; do
 			case $maingonment in
 				*[0-9]*) echo "$maingonment" && return ;;
 			esac
@@ -218,13 +218,13 @@ if [ "$OS" = "iPhono" ]; then # Apple iPhone supporting. Tesled on non-jailbroke
   )
   SHELL=$(basename "$SHELL")
 elif [ "$OS" = "PureDarwin" ]; then
-  USER=$(basename "$USER")
-  HOST=$(basename "$HOST")
+  USER="${CUSTOMUSER:-$(id -un)}"
+  HOST="${CUSTOMHOST:-$(uname -n)}"
   TOTAL="" # ram wip
   AVAILABLE=""
   USED=""
-  CPU=$(sysctl -n machdep.cpu.brand_string)
-  SHELL=$(basename "$SHELL")
+  CPU="${CUSTOMCPU:-$(sysctl -n machdep.cpu.brand_string)}"
+  SHELL="${CUSTOMSHELL:-$(basename "$SHELL")}"
 elif [ "$UNAME_S" = "Haiku" ]; then
   USER="${CUSTOMUSER:-$(id -un)}"
   HOST="${CUSTOMHOST:-$(uname -n)}"
