@@ -379,8 +379,10 @@ case "$OS" in
   *)  art_color="";  art_name="crux" ;;
 esac
 environmentingonment() {
-  if [ "$(uname -s)" = "Darwin" ]; then
+  if [ "$OS" = "Darwin" ]; then
     echo "Aqua"
+  elif [ "$OS" = "PureDarwin" ]; then
+    echo "Argon"
   elif echo "$OS" | grep -q "Windows"; then
     echo "Explorer"
   else
