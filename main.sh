@@ -147,6 +147,7 @@ done
 [ -n "${CUSTOMOS:-}" ] && OS="$CUSTOMOS"
 
 if [ "$(uname -s)" = "Darwin" ]; then # Apple iPhone supporting. Tesled on non-jailbroken iPhone 12 Pro (iOS 18.5) in a-Shell
+                                      # PureDarwin supporting ALSO 
   USER=$(id -un)
   HOST=$(uname -n)
   TOTAL="0" # oops darwin is not FHS
