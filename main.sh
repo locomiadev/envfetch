@@ -376,7 +376,7 @@ case "$OS" in
   MX*)			art_color="$BOLD_WHITE";	art_name="mx" ;;
   Gentoo*)		art_color="$BOLD_GENTOO";	art_name="gentoo" ;;
   DragonFlyBSD)		art_color="$BOLD_GREEN";	art_name="dfbsd" ;;
-  PureDarwin)    art_color="$BOLD_RED";	art_name="puredarwin" ;;
+  PureDarwin)    art_color="$BOLD_RED";	art_name="hexley" ;;
   *)  art_color="";  art_name="crux" ;;
 esac
 environmentingonment() {
